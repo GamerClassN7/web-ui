@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="cs" data-me="me3" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mass Effect CZ · redesign mockup</title>
+  <meta name="description" content="Mockup of massrelay.cz rebuilt with the ME UI Kit (Bootstrap 6 × Mass Effect).">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@500;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet" href="../css/me-theme.css">
+  <link rel="stylesheet" href="../css/me-widgets.css">
+  <link rel="stylesheet" href="../css/me-me2.css">
+  <link rel="stylesheet" href="../css/me-me1.css">
+  <link rel="stylesheet" href="../css/me-shapes.css">
+  <script src="../js/me.js"></script>
+
+  <style>
+    /* Mockup layout only – colours, fonts, buttons, badges, cards come from the kit */
+    :root { --mr-accent: var(--bs-primary-bg); }
+    body { background: var(--bs-bg-body); }
+    a { text-underline-offset: .2em; }
+    .mr-display { font-family: var(--me-font-display); letter-spacing: .04em; }
+
+    /* kit switcher strip */
+    .mr-kitbar { font-size: .75rem; }
+    .mr-kitbar .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding-block: .3rem; }
+    .mr-kitbar a { color: var(--bs-fg-3); }
+    .mr-kitbar .me-seg button { padding-block: .15rem; }
+
+    /* site header */
+    .mr-header { position: sticky; top: 0; z-index: 30; background: color-mix(in oklab, var(--bs-bg-body) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--bs-border-color); }
+    .mr-header .container { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
+    .mr-logo { display: flex; align-items: center; gap: .75rem; color: var(--bs-fg-1); text-decoration: none; flex: none; }
+    .mr-logo img { height: 34px; width: auto; }
+    .mr-logo span { font-family: var(--me-font-display); font-size: 1rem; letter-spacing: .08em; }
+    .mr-menu { display: flex; gap: .25rem; margin: 0 0 0 auto; padding: 0; list-style: none; }
+    .mr-menu > li { position: relative; }
+    .mr-menu > li > a { display: block; padding: 1.25rem .8rem; color: var(--bs-fg-2); text-decoration: none; font-size: .95rem; letter-spacing: .03em; border-bottom: 2px solid transparent; }
+    .mr-menu > li > a:hover, .mr-menu > li:focus-within > a { color: var(--bs-fg-1); }
+    .mr-menu > li > a[aria-current] { color: var(--bs-fg-1); border-bottom-color: var(--mr-accent); }
+    .mr-menu .menu { position: absolute; top: calc(100% - 4px); left: 0; min-width: 14rem; }
+    .mr-menu > li:hover > .menu, .mr-menu > li:focus-within > .menu { display: flex; opacity: 1; transform: none; }
+    .mr-burger { display: none; margin-left: auto; }
+    @media (max-width: 860px) {
+      .mr-burger { display: inline-flex; }
+      .mr-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--bs-bg-body); border-bottom: 1px solid var(--bs-border-color); padding: .5rem 1rem; }
+      .mr-header.open .mr-menu { display: flex; }
+      .mr-menu > li > a { padding: .6rem 0; }
+      .mr-menu .menu { display: none !important; }
+    }
+
+    /* hero = newest featured article */
+    .mr-hero { position: relative; isolation: isolate; min-height: 460px; display: flex; align-items: flex-end; overflow: hidden; }
+    .mr-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; z-index: -2; }
+    .mr-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, rgb(3 8 18 / 92%) 0%, rgb(3 8 18 / 70%) 45%, rgb(3 8 18 / 10%) 100%), linear-gradient(0deg, var(--bs-bg-body) 0%, transparent 35%); }
+    .mr-hero .container { padding-block: 4rem 3rem; }
+    .mr-hero-body { max-width: 36rem; color: #e8f1f8; }
+    .mr-hero h1 { font-family: var(--me-font-display); font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.15; margin: .75rem 0 1rem; color: #fff; }
+    .mr-hero p { font-size: 1.1rem; color: #c3d3df; margin-bottom: 1.5rem; }
+    /* the hero photo is always dark, so its secondary button stays light in every mode */
+    .mr-hero .btn-outline { color: #fff; border-color: rgb(255 255 255 / 55%); background: rgb(255 255 255 / 6%); }
+    .mr-hero .btn-outline:hover { background: rgb(255 255 255 / 16%); color: #fff; }
+    .mr-kicker { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--bs-fg-3); }
+    .mr-hero .mr-kicker { color: #9fb6c6; }
+
+    /* sections */
+    .mr-section { padding-block: 3rem 1rem; }
+    .mr-section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: .75rem; border-bottom: 1px solid var(--bs-border-color); }
+    .mr-section-head h2 { font-family: var(--me-font-display); font-size: 1.35rem; margin: 0; color: var(--bs-fg-1); }
+
+    /* news grid */
+    .mr-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .mr-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+    .mr-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bs-bg-2); position: relative; }
+    .mr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .mr-card:hover .mr-thumb img { transform: scale(1.04); }
+    .mr-thumb.is-empty { display: grid; place-items: center; background: radial-gradient(120% 100% at 30% 0%, color-mix(in oklab, var(--mr-accent) 35%, transparent), transparent 60%), var(--bs-bg-2); }
+    .mr-thumb.is-empty span { font-family: var(--me-font-display); font-size: 2.2rem; letter-spacing: .1em; color: var(--bs-fg-1); opacity: .85; }
+    .mr-card .card-body { display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+    .mr-card h3 { font-size: 1.1rem; line-height: 1.3; margin: 0; }
+    .mr-card h3 a { color: var(--bs-fg-1); text-decoration: none; }
+    .mr-card h3 a:hover { text-decoration: underline; }
+    .mr-card p { color: var(--bs-fg-2); margin: 0; flex: 1; }
+    .mr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; font-size: .8rem; color: var(--bs-fg-3); }
+    .mr-meta .badge { font-size: .7rem; }
+    .mr-more { text-align: center; margin-top: 2rem; }
+
+    /* game guides */
+    .mr-games { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+    .mr-game .card-header { font-family: var(--me-font-display); letter-spacing: .06em; }
+    .mr-game .list-group { border: 0; border-radius: 0; }
+    .mr-game .list-group-item { border-inline: 0; font-size: .92rem; }
+    .mr-game .list-group-item:first-child { border-top: 0; }
+    .mr-game .list-group-item:last-child { border-bottom: 0; }
+
+    /* universe + tags */
+    .mr-split { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+    .mr-links { columns: 2 12rem; padding-left: 1.1rem; margin: 0; }
+    .mr-links li { margin-bottom: .4rem; break-inside: avoid; }
+    .mr-links a { color: var(--bs-fg-2); }
+    .mr-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .mr-tags .badge { text-decoration: none; font-weight: 500; font-size: .8rem; }
+
+    /* footer */
+    .mr-foot { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-bottom: 1.5rem; }
+    .mr-foot h3 { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--bs-fg-1); margin-bottom: .6rem; }
+    .mr-foot ul { list-style: none; padding: 0; margin: 0; }
+    .mr-foot li { margin-bottom: .35rem; }
+    .mr-foot a { color: var(--bs-fg-2); }
+    .mr-foot form { display: flex; gap: .5rem; }
+    .mr-foot .form-control { min-width: 0; flex: 1; }
+  </style>
+</head>
+<body>
+
+<!-- Kit switcher (not part of the site) -->
+<div class="me-topbar mr-kitbar">
+  <div class="container">
+    <span class="me-seg-label">Mockup of <a href="https://massrelay.cz/">massrelay.cz</a> · <a href="../index.html">ME UI Kit</a></span>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <div class="me-seg" role="group" aria-label="UI style">
+        <button type="button" data-set-style="me1" aria-pressed="false">ME 1</button>
+        <button type="button" data-set-style="me2" aria-pressed="false">ME 2</button>
+        <button type="button" data-set-style="me3" aria-pressed="true">ME 3</button>
+      </div>
+      <div class="me-seg" role="group" aria-label="Mode">
+        <button type="button" data-set-mode="light" aria-pressed="false">Light</button>
+        <button type="button" data-set-mode="dark" aria-pressed="true">Dark</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Site header ===== -->
+<header class="mr-header" id="hdr">
+  <div class="container">
+    <a class="mr-logo" href="#"><img src="https://massrelay.cz/wp-content/uploads/2013/09/logo11.png" alt="" width="199" height="83"><span>Mass Effect CZ</span></a>
+    <button class="btn btn-outline btn-sm mr-burger" type="button" aria-expanded="false" aria-controls="menu" onclick="var h=document.getElementById('hdr');this.setAttribute('aria-expanded',h.classList.toggle('open'))">Menu</button>
+    <ul class="mr-menu" id="menu">
+      <li><a href="#" aria-current="page">Domů</a></li>
+      <li><a href="#hry">O hře</a>
+        <div class="menu">
+          <a class="menu-item" href="#">Mass Effect Andromeda</a>
+          <a class="menu-item" href="#">Mass Effect 3</a>
+          <a class="menu-item" href="#">Mass Effect 2</a>
+          <a class="menu-item" href="#">Mass Effect</a>
+        </div>
+      </li>
+      <li><a href="#">Přídavky</a>
+        <div class="menu">
+          <a class="menu-item" href="#">Citadela</a>
+          <a class="menu-item" href="#">Omega</a>
+          <a class="menu-item" href="#">Leviathan</a>
+          <div class="menu-divider"></div>
+          <a class="menu-item" href="#">Multiplayer balíčky</a>
+          <a class="menu-item" href="#">Alternativní balíčky</a>
+        </div>
+      </li>
+      <li><a href="#">Média</a>
+        <div class="menu">
+          <a class="menu-item" href="#">Videa</a>
+          <a class="menu-item" href="#">Wallpapery</a>
+          <a class="menu-item" href="#">Screenshoty</a>
+          <a class="menu-item" href="#">Koncepty</a>
+        </div>
+      </li>
+      <li><a href="#">Fórum</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== Hero: newest article ===== -->
+<section class="mr-hero">
+  <img src="https://massrelay.cz/wp-content/uploads/2017/05/MEA_February-25-1024x576.jpg" alt="">
+  <div class="container">
+    <div class="mr-hero-body">
+      <span class="mr-kicker">Novinky · 7. listopadu 2020</span>
+      <h1>Happy N7 Day 2020</h1>
+      <p>Oslavte s námi „N7 Day“! Společně s novými a zajímavými mody, na kterých jsme spolupracovali malým dílkem z veliké skládačky.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-solid theme-primary btn-lg" href="#">Číst článek</a>
+        <a class="btn btn-outline btn-lg" href="#hry">Průvodce hrami</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- ===== News ===== -->
+  <section class="mr-section" id="novinky">
+    <div class="mr-section-head">
+      <h2>Novinky</h2>
+      <a href="#">Všechny články →</a>
+    </div>
+    <div class="mr-grid">
+      <article class="card mr-card">
+        <a class="mr-thumb" href="#"><img src="https://massrelay.cz/wp-content/uploads/2018/11/350-0-1473949550.jpg" alt="" loading="lazy"></a>
+        <div class="card-body">
+          <div class="mr-meta"><span class="badge theme-primary">Módy</span><span>7. 11. 2018</span><span>Green</span></div>
+          <h3><a href="#">N7 Day 2018 – Oslavme s novými módy do hry</a></h3>
+          <p>Priority Earth Overhaul předělává závěrečnou misi, Expanded Galaxy rozšiřuje hvězdnou mapu a Omega mód přidává stanici, kterou Aria postupně opravuje.</p>
+        </div>
+      </article>
+      <article class="card mr-card">
+        <a class="mr-thumb" href="#"><img src="https://massrelay.cz/wp-content/uploads/2015/07/mass-effect-normandy-logo.jpg" alt="" loading="lazy"></a>
+        <div class="card-body">
+          <div class="mr-meta"><span class="badge theme-danger">N7 Day</span><span>7. 11. 2017</span><span>GamerClassN7</span></div>
+          <h3><a href="#">N7 Day (10. výročí)</a></h3>
+          <p>Všem věrným fanouškům přejeme všechno nejlepší k N7 Day.</p>
+        </div>
+      </article>
+      <article class="card mr-card">
+        <a class="mr-thumb is-empty" href="#"><span>▶</span></a>
+        <div class="card-body">
+          <div class="mr-meta"><span class="badge theme-primary">Video</span><span>1. 7. 2017</span><span>Green</span></div>
+          <h3><a href="#">Gamer Poop: Andromeda #2</a></h3>
+          <p>Druhý díl parodie na Mass Effect: Andromeda.</p>
+        </div>
+      </article>
+      <article class="card mr-card">
+        <a class="mr-thumb" href="#"><img src="https://massrelay.cz/wp-content/uploads/2017/05/MEA_February-25-1024x576.jpg" alt="" loading="lazy"></a>
+        <div class="card-body">
+          <div class="mr-meta"><span class="badge theme-primary">Patch</span><span>10. 5. 2017</span><span>Green</span><span>1 komentář</span></div>
+          <h3><a href="#">Andromeda Patch 1.06</a></h3>
+          <p>Opravuje problémové cutscény, hlášení SAM o nových e-mailech a bugy animací. Balancuje nepřátele a zbraně v multiplayeru.</p>
+        </div>
+      </article>
+    </div>
+    <div class="mr-more"><a class="btn btn-outline" href="#">Načíst další</a></div>
+  </section>
+
+  <!-- ===== Game guides ===== -->
+  <section class="mr-section" id="hry">
+    <div class="mr-section-head"><h2>Průvodce hrami</h2></div>
+    <div class="mr-games">
+      <div class="card mr-game">
+        <div class="card-header">Mass Effect</div>
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action" href="#">Informace o hře</a>
+          <a class="list-group-item list-group-item-action" href="#">Herní přídavky</a>
+          <a class="list-group-item list-group-item-action" href="#">Charaktery</a>
+        </div>
+      </div>
+      <div class="card mr-game">
+        <div class="card-header">Mass Effect 2</div>
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action" href="#">Informace o hře</a>
+          <a class="list-group-item list-group-item-action" href="#">Doupě Stínového prostředníka</a>
+          <a class="list-group-item list-group-item-action" href="#">Příchod · Nejvyšší Vládce</a>
+          <a class="list-group-item list-group-item-action" href="#">Kasumi · Zaeed</a>
+          <a class="list-group-item list-group-item-action" href="#">Charaktery</a>
+        </div>
+      </div>
+      <div class="card mr-game">
+        <div class="card-header">Mass Effect 3</div>
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action" href="#">Informace o hře</a>
+          <a class="list-group-item list-group-item-action" href="#">Multiplayer – zbraně, třídy, rasy, mapy</a>
+          <a class="list-group-item list-group-item-action" href="#">Citadela · Omega · Leviathan</a>
+          <a class="list-group-item list-group-item-action" href="#">Extended Cut · Z popela</a>
+          <a class="list-group-item list-group-item-action" href="#">Charaktery</a>
+          <a class="list-group-item list-group-item-action" href="#">Hratelnost a nepřátelé</a>
+        </div>
+      </div>
+      <div class="card mr-game">
+        <div class="card-header">Andromeda</div>
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action" href="#">Informace o hře</a>
+          <a class="list-group-item list-group-item-action" href="#">Patche a novinky</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Universe + tags ===== -->
+  <section class="mr-section mr-split">
+    <div>
+      <div class="mr-section-head"><h2>Universum</h2></div>
+      <ul class="mr-links">
+        <li><a href="#">Mass Effect: Infiltrator</a></li>
+        <li><a href="#">Paragon Lost</a></li>
+        <li><a href="#">Red Sand (fanouškovský)</a></li>
+        <li><a href="#">Knihy: Zjevení, Vzestup, Odveta</a></li>
+        <li><a href="#">Deception</a></li>
+        <li><a href="#">Komixy</a></li>
+        <li><a href="#">Fan fikce: Borderline</a></li>
+        <li><a href="https://rpgcestiny.cz">Čeština do her</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="mr-section-head"><h2>Štítky</h2></div>
+      <div class="mr-tags">
+        <a class="badge badge-outline" href="#">BioWare</a><a class="badge badge-outline" href="#">DLC</a>
+        <a class="badge badge-outline" href="#">Mass Effect 3</a><a class="badge badge-outline" href="#">Andromeda</a>
+        <a class="badge badge-outline" href="#">Módy</a><a class="badge badge-outline" href="#">Multiplayer</a>
+        <a class="badge theme-danger" href="#">N7 Day</a><a class="badge badge-outline" href="#">Nexus</a>
+        <a class="badge badge-outline" href="#">Patch</a><a class="badge badge-outline" href="#">Soundtrack</a>
+        <a class="badge badge-outline" href="#">Tempest</a><a class="badge badge-outline" href="#">Trailer</a>
+        <a class="badge badge-outline" href="#">FanMade</a><a class="badge badge-outline" href="#">E3</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="me-footer py-5 mt-4">
+  <div class="container">
+    <div class="mr-foot">
+      <div>
+        <a class="mr-logo mb-2" href="#"><img src="https://massrelay.cz/wp-content/uploads/2013/09/logo11.png" alt="" width="199" height="83"><span>Mass Effect CZ</span></a>
+        <p class="mb-0">Česká komunitní stránka o sci-fi RPG hře Mass Effect.</p>
+      </div>
+      <div><h3>Web</h3><ul><li><a href="#novinky">Novinky</a></li><li><a href="#hry">O hře</a></li><li><a href="#">Média</a></li><li><a href="#">Fórum</a></li></ul></div>
+      <div><h3>Odběr</h3><ul><li><a href="#">Příspěvky (RSS)</a></li><li><a href="#">Komentáře (RSS)</a></li><li><a href="#">Poděkování</a></li></ul></div>
+      <div><h3>Hledat</h3><form role="search" onsubmit="return false"><input class="form-control" type="search" placeholder="Hledat…" aria-label="Hledat"><button class="btn btn-solid" type="submit">OK</button></form></div>
+    </div>
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+      <span>© Mass Effect CZ · massrelay.cz</span>
+      <span>Fanouškovský web, není spojen s EA ani BioWare.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
